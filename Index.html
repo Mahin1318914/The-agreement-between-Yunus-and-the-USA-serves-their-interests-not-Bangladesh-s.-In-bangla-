@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>বাংলাদেশের দুগ্ধ অর্থনীতির ওপর সম্ভাব্য নেতিবাচক প্রভাব</title>
+
+  <!-- চার্টের জন্য Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#101a2e;
+      --panel2:#0f1a33;
+      --text:#eaf0ff;
+      --muted:#a9b6d6;
+      --line:rgba(255,255,255,.12);
+      --danger:#ff4d4d;
+      --warn:#ffb020;
+      --ok:#2dd4bf;
+      --link:#9dd6ff;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Hind Siliguri", "Noto Sans Bengali", Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1000px 600px at 20% -10%, rgba(45,212,191,.18), transparent 60%),
+        radial-gradient(900px 550px at 100% 0%, rgba(157,214,255,.16), transparent 55%),
+        radial-gradient(900px 700px at 40% 110%, rgba(255,77,77,.12), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{ color:var(--link); text-decoration:none; }
+    a:hover{ text-decoration:underline; }
+
+    header{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.72);
+      border-bottom:1px solid var(--line);
+    }
+    .wrap{ max-width:1100px; margin:0 auto; padding: 18px 16px; }
+    .nav{
+      display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+      justify-content:space-between;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+    .dot{
+      width:12px; height:12px; border-radius:999px;
+      background: linear-gradient(135deg, var(--danger), var(--warn));
+      box-shadow: 0 0 0 4px rgba(255,77,77,.12);
+    }
+    .navlinks{ display:flex; gap:10px; flex-wrap:wrap; }
+    .pill{
+      padding:8px 10px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background: rgba(16,26,46,.6);
+      color:var(--text);
+      font-size:14px;
+    }
+
+    .hero{ padding: 22px 0 10px; }
+    h1{
+      font-size: clamp(26px, 3.5vw, 44px);
+      line-height:1.15;
+      margin: 8px 0 10px;
+      letter-spacing:-.02em;
+    }
+    .sub{
+      color:var(--muted);
+      font-size: 16px;
+      max-width: 78ch;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+      margin: 16px 0 24px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(16,26,46,.9), rgba(15,26,51,.75));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      overflow:hidden;
+    }
+    .card h2, .card h3{ margin: 0 0 10px; }
+    .card h2{ font-size: 18px; }
+    .card h3{ font-size: 16px; color: var(--text); }
+    .muted{ color: var(--muted); }
+    .small{ font-size: 13px; color: var(--muted); }
+
+    .kpi{ display:flex; flex-direction:column; gap:6px; }
+    .kpi .big{ font-size: 28px; font-weight: 900; letter-spacing:-.02em; }
+
+    .tagrow{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+    .tag{
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.15);
+    }
+    .tag.danger{ border-color: rgba(255,77,77,.35); background: rgba(255,77,77,.12); }
+    .tag.warn{ border-color: rgba(255,176,32,.35); background: rgba(255,176,32,.12); }
+    .tag.ok{ border-color: rgba(45,212,191,.35); background: rgba(45,212,191,.12); }
+
+    .col-12{ grid-column: span 12; }
+    .col-8{ grid-column: span 8; }
+    .col-6{ grid-column: span 6; }
+    .col-4{ grid-column: span 4; }
+    .col-3{ grid-column: span 3; }
+
+    @media (max-width: 960px){
+      .col-8,.col-6,.col-4,.col-3{ grid-column: span 12; }
+    }
+
+    .list{ margin:0; padding-left: 18px; color: var(--text); }
+    .list li{ margin: 8px 0; }
+
+    .callout{
+      border-left: 4px solid rgba(255,176,32,.7);
+      padding: 10px 12px;
+      background: rgba(255,176,32,.10);
+      border-radius: 12px;
+    }
+
+    .controls{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:end;
+      margin: 10px 0 0;
+    }
+    label{ font-size: 13px; color: var(--muted); display:block; margin-bottom:6px; }
+    input[type="range"]{ width: 240px; }
+    .ctrl{
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.12);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .ctrl b{ font-size: 14px; }
+    .btn{
+      cursor:pointer;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(16,26,46,.85);
+      color: var(--text);
+      font-weight: 700;
+    }
+    .btn:hover{ filter: brightness(1.05); }
+    .btn:active{ transform: translateY(1px); }
+
+    footer{
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      padding: 20px 0 40px;
+    }
+
+    .quote{
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.10);
+      border-radius: 14px;
+      padding: 12px 12px;
+      margin-top: 10px;
+      white-space: pre-wrap;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .quote .hl{ color:#fff; font-weight:800; }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>বাংলাদেশের দুগ্ধ অর্থনীতি — ঝুঁকি ড্যাশবোর্ড</span>
+    </div>
+    <nav class="navlinks">
+      <a class="pill" href="#provisions">ধারা/বিধান</a>
+      <a class="pill" href="#impacts">প্রভাব</a>
+      <a class="pill" href="#farmers">কৃষক</a>
+      <a class="pill" href="#graphs">গ্রাফ</a>
+      <a class="pill" href="#actions">করণীয়</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>বাংলাদেশের দুগ্ধ অর্থনীতির ওপর সম্ভাব্য নেতিবাচক প্রভাব</h1>
+    <p class="sub">
+      এই ওয়েবপেজটি আপনার দেওয়া লেখাকে সাধারণ মানুষের কাছে বোধগম্য “ড্যাশবোর্ড” আকারে দেখায়—ধারাগুলো কী বোঝায়,
+      কেন তা গুরুত্বপূর্ণ, এবং কীভাবে স্থানীয় দুগ্ধ খাত, কৃষক এবং জনস্বাস্থ্যের ওপর চাপ তৈরি করতে পারে।
+      <br><br>
+      <span class="small">
+        নিচের গ্রাফগুলো <b>পরিস্থিতিভিত্তিক (scenario-based)</b> উদাহরণ সংখ্যা ব্যবহার করে (এগুলো সরকারি পরিসংখ্যান নয়)—
+        আপনি স্লাইডার দিয়ে “আমদানি-চাপ” ও “নিয়ন্ত্রণ-শক্তি” বদলালে গ্রাফ আপডেট হবে।
+        চাইলে আপনি পরে বাস্তব ডেটা দিয়ে এগুলো বদলে নিতে পারবেন।
+      </span>
+    </p>
+  </section>
+
+  <section id="provisions" class="grid">
+    <div class="card col-12">
+      <h2>ব্যবহৃত লেখা (আপনার বার্তা থেকে)</h2>
+      <div class="quote">
+1. <span class="hl">Bangladesh shall not adopt or maintain a facility registration requirement</span> for imports of U.S. dairy products into Bangladesh. (1-C)
+
+2. Within 180 days... decrease the scope of HPAI regionalization... to a 10km zone... for live poultry... eggs... (1:8:2)
+
+3. The United States commits to establish a mechanism... for certain textile and apparel goods from Bangladesh to receive a zero reciprocal tariff rate... tied to exports of U.S. textile inputs... (5:3)
+
+And so on.......
+Provisions that are serious enough to put pressure on our economy, limit our international business opportunities, weaken local industries, and most crucially, create potential public health risks for our citizens.
+      </div>
+      <p class="muted" style="margin-top:10px">
+        দুগ্ধ খাতের ক্ষেত্রে মূল বিষয়টি হলো #১: “ফ্যাসিলিটি রেজিস্ট্রেশন” শর্ত না রাখা। বাকি ধারাগুলো দেখায় যে বাণিজ্য চুক্তিতে বিভিন্ন খাতে শর্ত চাপানোর নজির থাকতে পারে।
+      </p>
+    </div>
+  </section>
+
+  <section id="impacts" class="grid">
+    <div class="card col-4">
+      <div class="kpi">
+        <div class="muted">দুগ্ধ খাতে প্রধান ঝুঁকির সংকেত</div>
+        <div class="big">নিয়ন্ত্রণ দুর্বল</div>
+        <div class="small">ফ্যাসিলিটি রেজিস্ট্রেশন না থাকলে “কে কোন কারখানা থেকে পণ্য পাঠাচ্ছে” তা আগেভাগে নিয়ন্ত্রণের ক্ষমতা কমে যেতে পারে।</div>
+        <div class="tagrow">
+          <span class="tag danger">খাদ্য নিরাপত্তা ঝুঁকি</span>
+          <span class="tag warn">নিয়ন্ত্রক ক্ষমতা কম</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card col-4">
+      <div class="kpi">
+        <div class="muted">অর্থনৈতিক ঝুঁকির সংকেত</div>
+        <div class="big">আমদানি-চাপ</div>
+        <div class="small">বিদেশি দুগ্ধপণ্যের বাজার-প্রবেশ সহজ হলে স্থানীয় দামের ওপর চাপ পড়তে পারে এবং মুনাফা কমতে পারে।</div>
+        <div class="tagrow">
+          <span class="tag danger">কাঁচা দুধের দাম কমে</span>
+          <span class="tag warn">ক্ষুদ্র খামার ঝুঁকিতে</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card col-4">
+      <div class="kpi">
+        <div class="muted">সামাজিক ঝুঁকির সংকেত</div>
+        <div class="big">গ্রামীণ আয় ধাক্কা</div>
+        <div class="small">অনেক পরিবার নিয়মিত দুধ বিক্রির টাকায় চলেন; দাম/চাহিদা কমলে ঋণ ও অনিশ্চয়তা বাড়তে পারে।</div>
+        <div class="tagrow">
+          <span class="tag danger">ক্ষুদ্র কৃষক ক্ষতিগ্রস্ত</span>
+          <span class="tag warn">চাকরি কমার ঝুঁকি</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card col-6">
+      <h2>“ফ্যাসিলিটি রেজিস্ট্রেশন” না থাকলে কীভাবে ঝুঁকি বাড়তে পারে</h2>
+      <ul class="list">
+        <li><b>আগাম যাচাই দুর্বল:</b> রেজিস্ট্রেশন থাকলে কোন কারখানা/প্রতিষ্ঠান মান বজায় রাখছে তা যাচাই করে অনুমোদন/বাতিল করা সহজ হয়—এটি না থাকলে ক্ষমতা কমে।</li>
+        <li><b>ট্রেসেবিলিটি কঠিন:</b> দূষণ/ভেজাল/লেবেলিং সমস্যা হলে উৎস দ্রুত শনাক্ত করা কঠিন হতে পারে।</li>
+        <li><b>“প্রিভেন্টিভ” থেকে “রিঅ্যাক্টিভ” নিয়ন্ত্রণ:</b> আগাম বাধা না দিয়ে পরে সীমান্ত পরীক্ষা/বাজার নজরদারির ওপর বেশি নির্ভর করতে হয়—যা ব্যয়বহুল ও কম কার্যকর হতে পারে।</li>
+        <li><b>বাজারে নিম্নমানের পণ্য ঢোকার ঝুঁকি:</b> নিয়ন্ত্রণ দুর্বল হলে নিম্নমান/অসামঞ্জস্যপূর্ণ পণ্যের প্রবেশের সম্ভাবনা বাড়ে।</li>
+      </ul>
+      <div class="callout" style="margin-top:12px">
+        <b>জনস্বাস্থ্যের পথ:</b> আগাম নিয়ন্ত্রণ কমে → ঝুঁকিপূর্ণ/মানহীন আমদানি ঢোকে → ভোক্তার ক্ষতি (বিশেষ করে শিশু/বয়স্ক) হওয়ার সম্ভাবনা বাড়ে।
+      </div>
+    </div>
+
+    <div class="card col-6">
+      <h2>স্থানীয় দুগ্ধ বাজারে সম্ভাব্য ফলাফল</h2>
+      <ul class="list">
+        <li><b>কাঁচা দুধের দাম কমে যাওয়া:</b> সস্তা আমদানি দুধগুঁড়া/প্রক্রিয়াজাত পণ্য বাজারে এলে স্থানীয় দুধের চাহিদা বা ক্রয়দাম কমতে পারে।</li>
+        <li><b>প্রসেসরদের বিকল্প বেছে নেওয়া:</b> কিছু কারখানা স্থানীয় কাঁচা দুধের বদলে আমদানিকৃত ইনপুট (পাউডার/ফ্যাট) ব্যবহারে ঝুঁকতে পারে।</li>
+        <li><b>ব্যয় কাটছাঁটের চাপ:</b> লাভ কমলে কৃষক খাদ্য/ভেট খরচ কমাতে পারেন → উৎপাদনশীলতা ও মান কমতে পারে।</li>
+        <li><b>খাতের একচেটিয়াকরণ:</b> ছোট খামার/ছোট প্রসেসর আগে ক্ষতিগ্রস্ত হয়; বড়রা টিকে থাকে—গ্রামাঞ্চলে প্রতিযোগিতা কমে।</li>
+      </ul>
+      <div class="callout" style="margin-top:12px; border-left-color: rgba(255,77,77,.75); background: rgba(255,77,77,.10);">
+        <b>খারাপ চক্র:</b> দাম কমে → বিনিয়োগ কমে → উৎপাদন/মান কমে → প্রসেসরদের আমদানির ওপর নির্ভরতা বাড়ে।
+      </div>
+    </div>
+  </section>
+
+  <section id="farmers" class="grid">
+    <div class="card col-12">
+      <h2>স্থানীয় কৃষকের ওপর কীভাবে প্রভাব পড়তে পারে (সহজ ভাষায়)</h2>
+      <div class="grid" style="margin:0">
+        <div class="card col-6" style="box-shadow:none">
+          <h3>আয় ও ঋণ</h3>
+          <ul class="list">
+            <li><b>দুধের দাম কমলে</b> সাপ্তাহিক নগদ আয় সঙ্গে সঙ্গে কমে যায়।</li>
+            <li>খাদ্য/ওষুধ কিনতে <b>ঋণ বাড়তে পারে</b> → খেলাপির ঝুঁকি বাড়ে।</li>
+            <li>পরিবারের পুষ্টি ব্যয় কমে যেতে পারে—শিশুদের ক্ষেত্রেও।</li>
+          </ul>
+        </div>
+        <div class="card col-6" style="box-shadow:none">
+          <h3>খরচ ও উৎপাদন</h3>
+          <ul class="list">
+            <li>লাভ কমলে <b>সস্তা খাদ্য</b> বেছে নেওয়া হয় → দুধ উৎপাদন কমতে পারে।</li>
+            <li>ভেটেরিনারি সেবা কমলে রোগ/বন্ধ্যাত্ব ইত্যাদি সমস্যা বাড়ে।</li>
+            <li>আর্থিক চাপে মান নিয়ন্ত্রণ দুর্বল হলে দূষণ/ভেজালের সমস্যা বাড়ার ঝুঁকি থাকে।</li>
+          </ul>
+        </div>
+
+        <div class="card col-6" style="box-shadow:none">
+          <h3>বাজারে প্রবেশাধিকার</h3>
+          <ul class="list">
+            <li>প্রসেসররা সংরক্ষণযোগ্য ও স্থিতিশীল আমদানিকৃত ইনপুট পছন্দ করতে পারে।</li>
+            <li>সংগ্রহ কেন্দ্র/দুধ সংগ্রহকারীরা আগে ছোট খামার থেকে ক্রয় কমাতে পারে।</li>
+            <li>শীতলীকরণ (চিলিং) সুবিধা দূরের কৃষকরা বেশি ক্ষতিগ্রস্ত হয়।</li>
+          </ul>
+        </div>
+
+        <div class="card col-6" style="box-shadow:none">
+          <h3>চাকরি ও গ্রামীণ স্থিতি</h3>
+          <ul class="list">
+            <li>দুধ খাত পরিবহন, খাদ্য, ভেট সেবা, দোকান—অনেক কাজের সঙ্গে যুক্ত।</li>
+            <li>খামার বন্ধ হলে গ্রামে বেকারত্ব/অভ্যন্তরীণ অভিবাসন চাপ বাড়তে পারে।</li>
+            <li>অনেক এলাকায় নারীদের দুগ্ধ-সম্পর্কিত আয়ে ধাক্কা লাগতে পারে।</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="graphs" class="grid">
+    <div class="card col-12">
+      <h2>পরিস্থিতি নিয়ন্ত্রণ (স্লাইডার) — আপনার গল্প অনুযায়ী বদলান</h2>
+      <p class="muted">
+        স্লাইডার দুটি “আমদানি-চাপ” ও “নিয়ন্ত্রণ-শক্তি” বোঝায়। এগুলো বদলালে গ্রাফও বদলাবে।
+        আপনি চাইলে কোডে <b>MODEL ASSUMPTIONS</b> অংশে সূত্র/ডেটা বদলে “বাস্তব” হিসাব বসাতে পারবেন।
+      </p>
+
+      <div class="controls">
+        <div class="ctrl">
+          <label for="importPressure">আমদানি-চাপ (বেশি = আমদানি পণ্যের প্রতিযোগিতা বেশি)</label>
+          <input id="importPressure" type="range" min="0" max="100" value="65" />
+          <div><b id="importPressureVal">৬৫</b> / ১০০</div>
+        </div>
+
+        <div class="ctrl">
+          <label for="oversight">নিয়ন্ত্রণ-শক্তি (বেশি = পরীক্ষানিরীক্ষা/ট্রেসেবিলিটি/নজরদারি শক্ত)</label>
+          <input id="oversight" type="range" min="0" max="100" value="40" />
+          <div><b id="oversightVal">৪০</b> / ১০০</div>
+        </div>
+
+        <button class="btn" id="resetBtn">রিসেট</button>
+      </div>
+    </div>
+
+    <div class="card col-6">
+      <h2>১) কাঁচা দুধের “খামার-গেট” দামের সম্ভাব্য প্রভাব</h2>
+      <p class="small">
+        উদাহরণ হিসেবে দেখানো হয়েছে: আমদানি-চাপ বাড়লে <b>দাম কমার</b> প্রবণতা। নিয়ন্ত্রণ-শক্তি বাড়লে নিম্নমান/অন্যায্য প্রতিযোগিতা কিছুটা কমতে পারে।
+      </p>
+      <canvas id="priceChart" height="140"></canvas>
+    </div>
+
+    <div class="card col-6">
+      <h2>২) ক্ষুদ্র খামারের লাভজনকতা ও খাত ছাড়ার ঝুঁকি</h2>
+      <p class="small">
+        দাম কমে গেলে এবং খরচ একই থাকলে <b>লাভ কমে</b> এবং খামার বন্ধ হওয়ার ঝুঁকি বাড়ে।
+      </p>
+      <canvas id="profitExitChart" height="140"></canvas>
+    </div>
+
+    <div class="card col-12">
+      <h2>৩) জনস্বাস্থ্য ও মান-সম্মতি ঝুঁকি সূচক (উদাহরণ)</h2>
+      <p class="small">
+        এই সূচকটি “নিয়ন্ত্রণ কম” + “আমদানি বেশি” হলে ঝুঁকি বাড়ে—এই ধারণা বোঝায়। এটি কোনো বাস্তব ঘটনার হার দাবী করে না।
+      </p>
+      <canvas id="riskChart" height="90"></canvas>
+    </div>
+  </section>
+
+  <section id="actions" class="grid">
+    <div class="card col-12">
+      <h2>ক্ষতি কমাতে সম্ভাব্য করণীয় (ওয়েবসাইটে যোগ করতে পারেন)</h2>
+      <ul class="list">
+        <li><b>সীমান্তে পরীক্ষা ও বাজার নজরদারি জোরদার:</b> ফ্যাসিলিটি রেজিস্ট্রেশন না থাকলে বেশি স্যাম্পলিং, দ্রুত ল্যাব রিপোর্ট, রিকল ব্যবস্থা।</li>
+        <li><b>ট্রেসেবিলিটি বাধ্যতামূলক:</b> ব্যাচ নম্বর, আমদানিকারকের দায়, ট্র্যাকিং/রিকল প্রটোকল।</li>
+        <li><b>ন্যায্য প্রতিযোগিতা রক্ষা:</b> ডাম্পিং/অন্যায্য দামের তদন্ত, মানদণ্ড প্রয়োগ, যুক্তিসঙ্গত জরুরি সুরক্ষা ব্যবস্থা।</li>
+        <li><b>কৃষক সহায়তা:</b> ক্ষুদ্র খামারকে লক্ষ্য করে খাদ্য সহায়তা, চিলিং অবকাঠামো, ভেট সেবা, ন্যায্য ক্রয়চুক্তি।</li>
+        <li><b>প্রসেসরদের প্রণোদনা:</b> স্থানীয় দুধ ক্রয়ে উৎসাহ, মানভিত্তিক দাম, QA/কোল্ডচেইন উন্নয়নে অনুদান।</li>
+        <li><b>লেবেলিং:</b> আমদানিকৃত/রেকনস্টিটিউটেড দুগ্ধপণ্য বনাম স্থানীয় তাজা দুধ আলাদা করে জানানো।</li>
+      </ul>
+      <p class="muted" style="margin-top:10px">
+        আপনি যদি সরকারি/বিশ্বস্ত উৎসের ডেটা (যেমন BBS/DLS ইত্যাদি) যোগ করেন, তাহলে “উদাহরণ” গ্রাফগুলোকে বাস্তব গ্রাফে বদলে দিতে পারবেন।
+      </p>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <div>
+      <b>দ্রুত কাস্টমাইজ করার উপায়:</b>
+      <ol class="list">
+        <li>এই ফাইলে <b>MODEL ASSUMPTIONS</b> খুঁজে সূত্র/ডেটা বদলান।</li>
+        <li>“ব্যবহৃত লেখা” অংশে আপনার ডকুমেন্টের বাকি ধারাগুলো যোগ করুন।</li>
+        <li>সময়কাল/বছরের নাম (T1–T6) বদলে আপনার মতো করুন।</li>
+      </ol>
+      <div class="small" style="margin-top:12px">
+        এটি একটাই স্ট্যাটিক HTML ফাইল—কোনো সার্ভার ছাড়াই GitHub Pages / Netlify / যেকোনো হোস্টিংয়ে চলবে।
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  // ============================================================
+  // MODEL ASSUMPTIONS (আপনার বিশ্লেষণ অনুযায়ী এখানে বদলান)
+  // ------------------------------------------------------------
+  // স্লাইডার:
+  // - importPressure: 0..100 (বেশি -> আমদানি প্রতিযোগিতা বেশি)
+  // - oversight:      0..100 (বেশি -> পরীক্ষানিরীক্ষা/নজরদারি শক্ত)
+  //
+  // নিচের সূত্রগুলো শুধুই উদাহরণ।
+  // আপনার হিসাব/বাস্তব ডেটা বসাতে এগুলো বদলান।
+  // ============================================================
+
+  const $ = (id) => document.getElementById(id);
+
+  const importPressureEl = $("importPressure");
+  const oversightEl = $("oversight");
+  const importPressureVal = $("importPressureVal");
+  const oversightVal = $("oversightVal");
+  const resetBtn = $("resetBtn");
+
+  function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+
+  // সময়কাল (আপনি চাইলে মাস/বছর বসাতে পারেন)
+  const periods = ["পর্ব-১", "পর্ব-২", "পর্ব-৩", "পর্ব-৪", "পর্ব-৫", "পর্ব-৬"];
+
+  // বেসলাইন (উদাহরণ): BDT/লিটার
+  const baselinePrice = [62, 63, 64, 64, 65, 66];
+
+  // বেসলাইন লাভজনকতা সূচক (0..100) — উদাহরণ
+  const baselineProfit = [55, 56, 57, 56, 58, 59];
+
+  // বেসলাইন খাত ছাড়ার ঝুঁকি (0..100) — উদাহরণ
+  const baselineExitRisk = [18, 19, 20, 22, 23, 24];
+
+  // --- চার্টগুলো তৈরি
+  const priceCtx = $("priceChart");
+  const profitExitCtx = $("profitExitChart");
+  const riskCtx = $("riskChart");
+
+  const priceChart = new Chart(priceCtx, {
+    type: "line",
+    data: {
+      labels: periods,
+      datasets: [
+        { label: "বেসলাইন (অতিরিক্ত আমদানি-শক নেই)", data: baselinePrice, tension: 0.35 },
+        { label: "পরিস্থিতি (আমদানি-চাপ + নিয়ন্ত্রণ)", data: baselinePrice.slice(), tension: 0.35 }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { color: "#eaf0ff" } } },
+      scales: {
+        x: { ticks: { color: "#a9b6d6" }, grid: { color: "rgba(255,255,255,.06)" } },
+        y: {
+          ticks: { color: "#a9b6d6" },
+          grid: { color: "rgba(255,255,255,.06)" },
+          title: { display:true, text:"BDT/লিটার (উদাহরণ)", color:"#a9b6d6" }
+        }
+      }
+    }
+  });
+
+  const profitExitChart = new Chart(profitExitCtx, {
+    type: "bar",
+    data: {
+      labels: periods,
+      datasets: [
+        { label: "লাভজনকতা সূচক (০–১০০)", data: baselineProfit.slice() },
+        { label: "খাত ছাড়ার ঝুঁকি (০–১০০)", data: baselineExitRisk.slice() }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { color: "#eaf0ff" } } },
+      scales: {
+        x: { ticks: { color: "#a9b6d6" }, grid: { color: "rgba(255,255,255,.06)" } },
+        y: { ticks: { color: "#a9b6d6" }, grid: { color: "rgba(255,255,255,.06)" } }
+      }
+
+    }
+  });
+
+  const riskChart = new Chart(riskCtx, {
+    type: "line",
+    data: {
+      labels: periods,
+      datasets: [
+        { label: "মান-সম্মতি ও জনস্বাস্থ্য ঝুঁকি সূচক (০–১০০)", data: [35, 36, 37, 39, 40, 42], tension: 0.35 }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { color: "#eaf0ff" } } },
+      scales: {
+        x: { ticks: { color: "#a9b6d6" }, grid: { color: "rgba(255,255,255,.06)" } },
+        y: { min: 0, max: 100, ticks: { color: "#a9b6d6" }, grid: { color: "rgba(255,255,255,.06)" } }
+      }
+    }
+  });
+
+  // --- পরিস্থিতি অনুযায়ী ডেটা বদলানোর ফাংশনগুলো (এখানে বদলান)
+  function scenarioMilkPrice(base, importPressure, oversight, tIndex){
+    // আমদানি-চাপ বাড়লে সর্বোচ্চ ~১৮% পর্যন্ত দাম কমতে পারে (উদ
